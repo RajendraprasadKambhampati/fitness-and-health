@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitRise — Fitness, Height & Health Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── ROOT ── */
+:root {
+  --black:#0e0e0e; --white:#fafaf8; --cream:#f4f1ea;
+  --green:#2d6a4f; --green-light:#52b788; --green-pale:#d8f3dc;
+  --accent:#e76f51; --blue:#0077b6; --purple:#6b4fbb;
+  --text:#1a1a1a; --muted:#6b7280; --border:#e5e2da;
+  --card:#ffffff; --section:#f9f7f2;
+  --nav-h:64px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(250,250,248,0.97);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:var(--nav-h);
+}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--green);cursor:pointer;user-select:none}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:1.75rem;list-style:none}
+.nav-links a{font-size:0.875rem;font-weight:500;color:var(--muted);cursor:pointer;transition:color .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--green)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.nav-cta{
+  background:var(--green);color:#fff;padding:.5rem 1.25rem;
+  border-radius:100px;font-size:.875rem;font-weight:500;
+  border:none;cursor:pointer;font-family:'DM Sans',sans-serif;
+  transition:background .2s,transform .2s;white-space:nowrap;
+}
+.nav-cta:hover{background:var(--green-light);transform:translateY(-1px)}
+
+/* hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* mobile drawer */
+.mobile-menu{
+  display:none;position:fixed;top:var(--nav-h);left:0;right:0;z-index:190;
+  background:var(--white);border-bottom:1px solid var(--border);
+  padding:1.25rem 5% 1.5rem;flex-direction:column;gap:.25rem;
+  box-shadow:0 8px 32px rgba(0,0,0,.1);
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  font-size:1rem;font-weight:500;color:var(--text);cursor:pointer;
+  padding:.75rem 0;border-bottom:1px solid var(--border);transition:color .2s;
+}
+.mobile-menu a:last-child{border-bottom:none}
+.mobile-menu a:hover{color:var(--green)}
+.mobile-menu .mob-cta{
+  margin-top:.75rem;background:var(--green);color:#fff;
+  padding:.85rem;border-radius:12px;text-align:center;font-weight:600;border:none;
+  cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.95rem;
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:calc(var(--nav-h) + 48px) 5% 80px;
+  background:var(--white);position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-200px;right:-200px;
+  width:700px;height:700px;
+  background:radial-gradient(circle,var(--green-pale) 0%,transparent 70%);
+  border-radius:50%;pointer-events:none;
+}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;width:100%}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--green-pale);color:var(--green);
+  font-size:.78rem;font-weight:600;padding:.35rem .9rem;
+  border-radius:100px;margin-bottom:1.5rem;text-transform:uppercase;letter-spacing:.06em;
+}
+.hero-tag::before{content:'●';font-size:.5rem}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.08;color:var(--black);letter-spacing:-1px;margin-bottom:1.25rem}
+.hero h1 em{font-style:italic;color:var(--green)}
+.hero-sub{font-size:1rem;color:var(--muted);line-height:1.7;max-width:480px;margin-bottom:2rem}
+.hero-btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn-primary{
+  background:var(--green);color:#fff;padding:.85rem 1.75rem;
+  border-radius:100px;font-size:.95rem;font-weight:600;
+  border:none;cursor:pointer;font-family:'DM Sans',sans-serif;
+  display:inline-flex;align-items:center;gap:.5rem;transition:all .2s;
+}
+.btn-primary:hover{background:var(--green-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(45,106,79,.25)}
+.btn-outline{
+  border:2px solid var(--border);color:var(--text);padding:.85rem 1.75rem;
+  border-radius:100px;font-size:.95rem;font-weight:500;
+  background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;
+}
+.btn-outline:hover{border-color:var(--green);color:var(--green)}
+.hero-stats{display:flex;gap:2rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border);flex-wrap:wrap}
+.stat-num{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--green);display:block}
+.stat-label{font-size:.75rem;color:var(--muted)}
+.hero-visual{display:flex;flex-direction:column;gap:1rem}
+.hero-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:1.25rem 1.5rem;
+  box-shadow:0 4px 20px rgba(0,0,0,.06);
+  animation:float 4s ease-in-out infinite;
+}
+.hero-card:nth-child(2){animation-delay:-2s;margin-left:2rem}
+.hero-card:nth-child(3){animation-delay:-1s;margin-left:1rem}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.card-icon{font-size:1.5rem;margin-bottom:.4rem}
+.card-title{font-weight:600;font-size:.9rem;color:var(--text)}
+.card-desc{font-size:.78rem;color:var(--muted);margin-top:.2rem}
+.progress-bar{height:4px;background:var(--border);border-radius:4px;margin-top:.75rem;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--green-light));border-radius:4px}
+
+/* ── SECTIONS ── */
+section{padding:80px 5%}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-label{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:.75rem}
+.section-title{font-family:'DM Serif Display',serif;font-size:clamp(1.9rem,4vw,3rem);line-height:1.15;letter-spacing:-.5px;color:var(--black);margin-bottom:1rem}
+.section-sub{font-size:1rem;color:var(--muted);line-height:1.7;max-width:560px;margin-bottom:3rem}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:.4rem;background:var(--cream);border-radius:50px;padding:5px;margin-bottom:2.5rem;width:fit-content;flex-wrap:wrap}
+.tab-btn{padding:.5rem 1.2rem;border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:500;color:var(--muted);cursor:pointer;border-radius:50px;transition:all .25s;white-space:nowrap}
+.tab-btn.active{background:var(--green);color:#fff;box-shadow:0 2px 12px rgba(45,106,79,.3)}
+.tab-btn:hover:not(.active){color:var(--green);background:#fff}
+
+/* ── EXERCISES ── */
+.exercises-bg{background:var(--section)}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.5rem}
+.ex-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.ex-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.1)}
+.ex-video-link{position:relative;display:block;width:100%;padding-top:56.25%;background:#111;overflow:hidden;text-decoration:none}
+.ex-video-link img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;transition:transform .35s,opacity .3s}
+.ex-video-link:hover img{transform:scale(1.05);opacity:.82}
+.video-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(160deg,rgba(45,106,79,.55),rgba(0,0,0,.52));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;transition:background .25s}
+.ex-video-link:hover .video-overlay{background:linear-gradient(160deg,rgba(45,106,79,.72),rgba(0,0,0,.68))}
+.play-btn{width:60px;height:60px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 4px 24px rgba(0,0,0,.35);transition:transform .2s}
+.ex-video-link:hover .play-btn{transform:scale(1.12)}
+.overlay-title{color:#fff;font-weight:600;font-size:.85rem;text-align:center;padding:0 1rem;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.watch-label{color:rgba(255,255,255,.7);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase}
+.ex-card-body{padding:1.25rem}
+.ex-badge{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:.22rem .6rem;border-radius:50px;margin-bottom:.6rem}
+.badge-stretch{background:#e8f4fd;color:#1e6091}
+.badge-strength{background:#fde8e8;color:#9b2335}
+.badge-cardio{background:#fef3e2;color:#b45309}
+.badge-yoga{background:var(--green-pale);color:var(--green)}
+.ex-name{font-weight:600;font-size:.95rem;color:var(--text);margin-bottom:.4rem}
+.ex-desc{font-size:.8rem;color:var(--muted);line-height:1.55;margin-bottom:1rem}
+.ex-meta{display:flex;gap:.65rem;flex-wrap:wrap}
+.meta-chip{display:flex;align-items:center;gap:.3rem;font-size:.73rem;color:var(--muted);background:var(--cream);padding:.28rem .6rem;border-radius:50px}
+.meta-chip span{font-weight:500;color:var(--text)}
+
+/* ── HEALTH TIPS ── */
+.tips-bg{background:var(--white)}
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.tip-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:1.5rem;
+  border-top:4px solid var(--green);
+  transition:transform .25s,box-shadow .25s;
+  position:relative;overflow:hidden;
+}
+.tip-card::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:120px;height:120px;border-radius:50%;
+  background:var(--green-pale);opacity:.4;pointer-events:none;
+}
+.tip-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,.09)}
+.tip-card.blue-top{border-top-color:var(--blue)}
+.tip-card.blue-top::before{background:#e0f0fa}
+.tip-card.orange-top{border-top-color:var(--accent)}
+.tip-card.orange-top::before{background:#fdeee8}
+.tip-card.purple-top{border-top-color:var(--purple)}
+.tip-card.purple-top::before{background:#ede8f8}
+.tip-icon{font-size:2rem;margin-bottom:.75rem;display:block}
+.tip-title{font-weight:700;font-size:1rem;color:var(--text);margin-bottom:.5rem}
+.tip-body{font-size:.83rem;color:var(--muted);line-height:1.65;margin-bottom:1rem}
+.tip-list{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.tip-list li{font-size:.8rem;color:var(--text);display:flex;align-items:flex-start;gap:.5rem}
+.tip-list li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;margin-top:.05rem}
+.tip-card.blue-top .tip-list li::before{color:var(--blue)}
+.tip-card.orange-top .tip-list li::before{color:var(--accent)}
+.tip-card.purple-top .tip-list li::before{color:var(--purple)}
+
+/* tip highlight banner */
+.tip-banner{
+  background:linear-gradient(135deg,var(--green) 0%,#1a4532 100%);
+  border-radius:20px;padding:2rem 2.5rem;margin-bottom:2rem;
+  display:flex;align-items:center;gap:2rem;flex-wrap:wrap;
+}
+.tip-banner-icon{font-size:3rem;flex-shrink:0}
+.tip-banner-text h3{font-family:'DM Serif Display',serif;font-size:1.4rem;color:#fff;margin-bottom:.4rem}
+.tip-banner-text p{font-size:.88rem;color:rgba(255,255,255,.78);line-height:1.6;max-width:580px}
+
+/* ── NUTRITION ── */
+.nutrition-bg{background:var(--section)}
+.nutrition-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.food-category{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.5rem;transition:box-shadow .25s}
+.food-category:hover{box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.food-cat-header{display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem}
+.food-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.food-cat-title{font-weight:700;font-size:1rem;color:var(--text)}
+.food-cat-sub{font-size:.78rem;color:var(--muted)}
+.food-list{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.food-item{display:flex;align-items:center;justify-content:space-between;padding:.6rem .9rem;background:var(--section);border-radius:10px;font-size:.85rem;gap:.5rem}
+.food-item-name{font-weight:500;color:var(--text)}
+.food-item-benefit{font-size:.7rem;color:var(--muted);background:#fff;padding:.2rem .55rem;border-radius:50px;border:1px solid var(--border);white-space:nowrap;flex-shrink:0}
+.nutrient-bar-section{grid-column:1/-1;background:var(--black);border-radius:20px;padding:2rem}
+.nutrient-bar-title{font-family:'DM Serif Display',serif;font-size:1.4rem;color:#fff;margin-bottom:.5rem}
+.nutrient-bar-sub{font-size:.85rem;color:#9ca3af;margin-bottom:2rem}
+.nutrient-bars{display:flex;flex-direction:column;gap:1.1rem}
+.nutrient-row{display:grid;grid-template-columns:130px 1fr 60px;gap:1rem;align-items:center}
+.nutrient-label{font-size:.82rem;font-weight:500;color:#d1d5db}
+.bar-track{height:8px;background:rgba(255,255,255,.1);border-radius:50px;overflow:hidden}
+.bar-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--green),var(--green-light));width:0;transition:width 1.3s cubic-bezier(.4,0,.2,1)}
+.bar-fill.orange{background:linear-gradient(90deg,#e76f51,#f4a261)}
+.bar-fill.blue{background:linear-gradient(90deg,#0077b6,#48cae4)}
+.bar-pct{font-size:.8rem;font-weight:600;color:var(--green-light);text-align:right}
+
+/* ── DAILY PLAN ── */
+.plan-bg{background:var(--white)}
+.day-tabs{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.day-tab{padding:.5rem 1rem;border:1px solid var(--border);background:#fff;border-radius:50px;font-size:.82rem;font-weight:500;color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap}
+.day-tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+.day-tab:hover:not(.active){border-color:var(--green);color:var(--green)}
+.plan-layout{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.plan-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:1.5rem}
+.plan-card-title{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1rem;color:var(--text);margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.plan-row{display:flex;align-items:flex-start;gap:.85rem;padding:.7rem 0;border-bottom:1px solid var(--border)}
+.plan-row:last-child{border-bottom:none}
+.plan-row-dot{width:8px;height:8px;border-radius:50%;background:var(--green-light);margin-top:5px;flex-shrink:0}
+.plan-row-content{flex:1;min-width:0}
+.plan-row-name{font-weight:500;font-size:.87rem;color:var(--text)}
+.plan-row-detail{font-size:.74rem;color:var(--muted);margin-top:.15rem}
+.plan-row-time{font-size:.7rem;font-weight:600;color:var(--green);background:var(--green-pale);padding:.2rem .5rem;border-radius:50px;white-space:nowrap;flex-shrink:0}
+
+/* ── TIMELINE ── */
+.timeline-bg{background:var(--section)}
+.timeline{display:flex;flex-direction:column;position:relative}
+.timeline::before{content:'';position:absolute;left:28px;top:20px;bottom:20px;width:2px;background:linear-gradient(to bottom,var(--green),var(--green-light),var(--border))}
+.timeline-item{display:flex;gap:1.5rem;align-items:flex-start;padding:1rem 0}
+.timeline-dot{width:58px;height:58px;border-radius:50%;background:#fff;border:2px solid var(--green-light);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;position:relative;z-index:1;box-shadow:0 4px 16px rgba(45,106,79,.15)}
+.timeline-content{flex:1;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.25rem}
+.timeline-time{font-size:.74rem;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.35rem}
+.timeline-title{font-weight:700;font-size:1rem;color:var(--text);margin-bottom:.4rem}
+.timeline-desc{font-size:.82rem;color:var(--muted);line-height:1.6}
+
+/* ── FOOTER ── */
+footer{background:var(--black);color:#fff;padding:3rem 5%}
+.footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+.footer-brand .footer-logo{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--green-light);margin-bottom:.5rem}
+.footer-brand p{color:#6b7280;font-size:.85rem;line-height:1.6}
+.footer-col h4{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#9ca3af;margin-bottom:1rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.footer-col ul li{font-size:.85rem;color:#6b7280;cursor:pointer;transition:color .2s}
+.footer-col ul li:hover{color:var(--green-light)}
+.footer-bottom{border-top:1px solid #1f2937;padding-top:1.5rem;text-align:center;color:#4b5563;font-size:.75rem;max-width:1100px;margin:0 auto}
+
+/* ── ANIMATIONS ── */
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* ── MOBILE RESPONSIVE ── */
+@media(max-width:900px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .hero{padding-top:calc(var(--nav-h) + 32px)}
+  .nutrition-grid{grid-template-columns:1fr}
+  .plan-layout{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr;gap:1.5rem}
+  .nutrient-row{grid-template-columns:100px 1fr 45px}
+  .hero-stats{gap:1.5rem}
+  .tips-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  section{padding:60px 4%}
+  .hero{padding-left:4%;padding-right:4%}
+  nav{padding:0 4%}
+  .hero h1{font-size:2.2rem}
+  .btn-primary,.btn-outline{padding:.75rem 1.4rem;font-size:.9rem}
+  .hero-btns{flex-direction:column;align-items:flex-start}
+  .tabs{gap:.3rem;padding:4px}
+  .tab-btn{padding:.45rem .9rem;font-size:.8rem}
+  .ex-grid{grid-template-columns:1fr}
+  .tip-banner{padding:1.5rem;gap:1rem;flex-direction:column;align-items:flex-start}
+  .tip-banner-icon{font-size:2.2rem}
+  .section-title{font-size:1.7rem}
+  .nutrient-row{grid-template-columns:90px 1fr 40px;gap:.75rem}
+  .food-item{flex-direction:column;align-items:flex-start;gap:.3rem}
+  .food-item-benefit{align-self:flex-end}
+  .day-tab{padding:.45rem .85rem;font-size:.78rem}
+  .timeline::before{left:22px}
+  .timeline-dot{width:46px;height:46px;font-size:1.1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="goTo('home')">Fit<span>Rise</span></div>
+  <ul class="nav-links">
+    <li><a onclick="goTo('exercises')">Exercises</a></li>
+    <li><a onclick="goTo('tips')">Health Tips</a></li>
+    <li><a onclick="goTo('nutrition')">Nutrition</a></li>
+    <li><a onclick="goTo('daily-plan')">Daily Plan</a></li>
+    <li><a onclick="goTo('timeline')">Progress</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-cta" onclick="goTo('exercises')">Start Today →</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a onclick="goTo('exercises');closeMenu()">▶ Exercises</a>
+  <a onclick="goTo('tips');closeMenu()">💡 Health Tips</a>
+  <a onclick="goTo('nutrition');closeMenu()">🥗 Nutrition</a>
+  <a onclick="goTo('daily-plan');closeMenu()">📅 Daily Plan</a>
+  <a onclick="goTo('timeline');closeMenu()">📈 Progress</a>
+  <button class="mob-cta" onclick="goTo('exercises');closeMenu()">Start My Program →</button>
+</div>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Evidence-Based · Free Guide</div>
+      <h1>Grow <em>Taller</em> &<br>Get Fitter,<br>Every Day.</h1>
+      <p class="hero-sub">A complete guided program combining targeted exercises with video tutorials, science-backed nutrition, and daily health tips — designed to help you reach your full potential.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="goTo('exercises')">▶ Start Exercises</button>
+        <button class="btn-outline" onclick="goTo('tips')">💡 Health Tips</button>
+      </div>
+      <div class="hero-stats">
+        <div><span class="stat-num">10</span><span class="stat-label">Exercises</span></div>
+        <div><span class="stat-num">12</span><span class="stat-label">Health Tips</span></div>
+        <div><span class="stat-num">4–8wk</span><span class="stat-label">Visible Change</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="card-icon">🧘</div>
+        <div class="card-title">Today's Stretch</div>
+        <div class="card-desc">Dead Hang · 3 sets · 30 sec each</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+      </div>
+      <div class="hero-card">
+        <div class="card-icon">💧</div>
+        <div class="card-title">Hydration Goal</div>
+        <div class="card-desc">2.8L today · Spine discs: rehydrating</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:62%"></div></div>
+      </div>
+      <div class="hero-card">
+        <div class="card-icon">😴</div>
+        <div class="card-title">Sleep Goal</div>
+        <div class="card-desc">8.5 hrs last night · HGH: optimal</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXERCISES -->
+<section id="exercises" class="exercises-bg">
+  <div class="section-inner">
+    <p class="section-label">Step-by-Step Video Guide</p>
+    <h2 class="section-title">Your Exercise Library</h2>
+    <p class="section-sub">Tap any card to watch the full tutorial on YouTube. Follow along and return here for your daily schedule.</p>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('all',this)">All</button>
+      <button class="tab-btn" onclick="switchTab('stretch',this)">Stretching</button>
+      <button class="tab-btn" onclick="switchTab('strength',this)">Strength</button>
+      <button class="tab-btn" onclick="switchTab('cardio',this)">Cardio</button>
+      <button class="tab-btn" onclick="switchTab('yoga',this)">Yoga</button>
+    </div>
+    <div class="ex-grid" id="exercise-grid"></div>
+  </div>
+</section>
+
+<!-- HEALTH TIPS -->
+<section id="tips" class="tips-bg">
+  <div class="section-inner">
+    <p class="section-label">Daily Wellness Habits</p>
+    <h2 class="section-title">Health Tips for Growth & Fitness</h2>
+    <p class="section-sub">Small daily habits outside the gym make a huge difference. These tips work together with your exercise and diet for maximum results.</p>
+
+    <div class="tip-banner fade-in">
+      <div class="tip-banner-icon">🌟</div>
+      <div class="tip-banner-text">
+        <h3>The Golden Rule of Growth</h3>
+        <p>You don't grow during exercise — you grow during recovery. Sleep, hydration, stress management, and posture are the silent multipliers that turn your workouts and meals into real results. Master these and everything else compounds.</p>
+      </div>
+    </div>
+
+    <div class="tips-grid">
+
+      <div class="tip-card fade-in">
+        <span class="tip-icon">😴</span>
+        <div class="tip-title">Prioritise Deep Sleep</div>
+        <div class="tip-body">80% of Human Growth Hormone is released during slow-wave (deep) sleep. Without quality sleep, even the best diet and workout routine underperform.</div>
+        <ul class="tip-list">
+          <li>Sleep 8–10 hrs (teens), 7–9 hrs (adults)</li>
+          <li>Go to bed before 10:30 PM consistently</li>
+          <li>Keep room cool (18–20°C / 64–68°F)</li>
+          <li>Avoid screens 60 min before bed</li>
+          <li>Avoid large meals 2 hrs before sleep</li>
+        </ul>
+      </div>
+
+      <div class="tip-card blue-top fade-in">
+        <span class="tip-icon">💧</span>
+        <div class="tip-title">Stay Deeply Hydrated</div>
+        <div class="tip-body">Intervertebral discs are 80% water. Proper hydration keeps them plump and full-height, directly contributing to your standing height and spinal health.</div>
+        <ul class="tip-list">
+          <li>Drink 35ml per kg bodyweight daily</li>
+          <li>Start morning with 500ml water</li>
+          <li>Add electrolytes during exercise</li>
+          <li>Urine should be pale yellow — not clear or dark</li>
+          <li>Reduce caffeine and alcohol (both dehydrate)</li>
+        </ul>
+      </div>
+
+      <div class="tip-card orange-top fade-in">
+        <span class="tip-icon">🧍</span>
+        <div class="tip-title">Fix Your Posture Daily</div>
+        <div class="tip-body">Poor posture — forward head, rounded shoulders — can rob you of 1–3 inches of visible height. Correcting it is the fastest height gain available to anyone, at any age.</div>
+        <ul class="tip-list">
+          <li>Ears over shoulders, shoulders over hips</li>
+          <li>Set hourly posture check reminders</li>
+          <li>Raise your monitor to eye level</li>
+          <li>Stretch hip flexors daily (tight from sitting)</li>
+          <li>Strengthen your back with rows and deadlifts</li>
+        </ul>
+      </div>
+
+      <div class="tip-card purple-top fade-in">
+        <span class="tip-icon">🧠</span>
+        <div class="tip-title">Manage Stress Actively</div>
+        <div class="tip-body">Chronic stress elevates cortisol, which directly suppresses HGH, impairs sleep, causes muscle breakdown, and slows bone density development. Stress is a growth killer.</div>
+        <ul class="tip-list">
+          <li>10 min of deep breathing or meditation daily</li>
+          <li>Spend 20+ min in nature each day</li>
+          <li>Limit social media to scheduled windows</li>
+          <li>Journaling reduces mental load significantly</li>
+          <li>Positive social connection lowers cortisol</li>
+        </ul>
+      </div>
+
+      <div class="tip-card fade-in">
+        <span class="tip-icon">☀️</span>
+        <div class="tip-title">Get Daily Sunlight</div>
+        <div class="tip-body">Sunlight triggers natural Vitamin D3 synthesis — the key hormone for calcium absorption and bone growth. Most people are deficient without knowing it.</div>
+        <ul class="tip-list">
+          <li>20–30 min of direct sunlight daily</li>
+          <li>Best time: 10 AM – 2 PM (UVB is strongest)</li>
+          <li>Expose arms and legs, not just face</li>
+          <li>Supplement with D3 (1000–2000 IU) in winter</li>
+          <li>Pair with Vitamin K2 for bone direction</li>
+        </ul>
+      </div>
+
+      <div class="tip-card blue-top fade-in">
+        <span class="tip-icon">🚶</span>
+        <div class="tip-title">Move More All Day</div>
+        <div class="tip-body">Sitting for long periods compresses the spine and shortens hip flexors — directly reducing height and posture. Breaking up sitting is as important as formal exercise.</div>
+        <ul class="tip-list">
+          <li>Stand or walk for 5 min every hour</li>
+          <li>Take stairs instead of lifts</li>
+          <li>10-min walk after each main meal</li>
+          <li>Use a standing desk if possible</li>
+          <li>Aim for 8,000–10,000 steps daily</li>
+        </ul>
+      </div>
+
+      <div class="tip-card orange-top fade-in">
+        <span class="tip-icon">🍽️</span>
+        <div class="tip-title">Time Your Meals Wisely</div>
+        <div class="tip-body">When you eat is almost as important as what you eat. High insulin before bed blocks HGH release. Strategic meal timing maximises your growth window.</div>
+        <ul class="tip-list">
+          <li>No large meals 2–3 hrs before sleep</li>
+          <li>Eat protein within 45 min after exercise</li>
+          <li>Breakfast within 1 hr of waking</li>
+          <li>Small protein snack before bed (cottage cheese)</li>
+          <li>Try 16:8 fasting 2–3×/week — boosts HGH 300%</li>
+        </ul>
+      </div>
+
+      <div class="tip-card purple-top fade-in">
+        <span class="tip-icon">🚫</span>
+        <div class="tip-title">Avoid Growth Blockers</div>
+        <div class="tip-body">Certain substances and habits actively suppress the hormonal environment your body needs for growth and recovery. Eliminating these accelerates every other effort you make.</div>
+        <ul class="tip-list">
+          <li>No alcohol — severely suppresses HGH</li>
+          <li>Limit sugar spikes (suppress HGH for 2–3 hrs)</li>
+          <li>No smoking — reduces bone density</li>
+          <li>Limit caffeine after 2 PM (disrupts sleep)</li>
+          <li>Avoid ultra-processed foods and trans fats</li>
+        </ul>
+      </div>
+
+      <div class="tip-card fade-in">
+        <span class="tip-icon">🏃</span>
+        <div class="tip-title">Warm Up & Cool Down</div>
+        <div class="tip-body">Skipping warm-ups increases injury risk and reduces exercise effectiveness. A proper cool-down accelerates recovery and flexibility gains.</div>
+        <ul class="tip-list">
+          <li>5-min dynamic warm-up before every workout</li>
+          <li>Never stretch cold muscles aggressively</li>
+          <li>10-min cool-down with static stretches</li>
+          <li>Foam rolling reduces soreness by 30–40%</li>
+          <li>Recovery is when growth actually happens</li>
+        </ul>
+      </div>
+
+      <div class="tip-card blue-top fade-in">
+        <span class="tip-icon">📏</span>
+        <div class="tip-title">Measure Progress Correctly</div>
+        <div class="tip-body">Height and fitness change slowly — measuring wrong makes you think you're failing when you're actually succeeding. Track smart to stay motivated.</div>
+        <ul class="tip-list">
+          <li>Measure height always at the same time (morning)</li>
+          <li>Take progress photos every 4 weeks</li>
+          <li>Track fitness metrics: reps, flexibility, weight</li>
+          <li>Compare monthly, not daily</li>
+          <li>Journal energy, sleep, and mood alongside workouts</li>
+        </ul>
+      </div>
+
+      <div class="tip-card orange-top fade-in">
+        <span class="tip-icon">🦴</span>
+        <div class="tip-title">Protect Your Joints</div>
+        <div class="tip-body">Healthy joints and cartilage are essential for long-term height and mobility. Growth plate injuries during youth can permanently impact development.</div>
+        <ul class="tip-list">
+          <li>Never train through sharp or joint pain</li>
+          <li>Prioritise form over heavy weight always</li>
+          <li>Eat collagen-supporting foods (Vit C + protein)</li>
+          <li>Stay hydrated for cartilage cushioning</li>
+          <li>Rest 48 hrs between training the same muscle</li>
+        </ul>
+      </div>
+
+      <div class="tip-card purple-top fade-in">
+        <span class="tip-icon">🧘</span>
+        <div class="tip-title">Practice Mindful Recovery</div>
+        <div class="tip-body">Active recovery days are not wasted — they are when muscles repair, hormones reset, and spinal discs fully rehydrate. Rest is part of the program.</div>
+        <ul class="tip-list">
+          <li>Schedule at least 1–2 rest days per week</li>
+          <li>Light walks, yoga, or swimming on rest days</li>
+          <li>Cold showers reduce inflammation after training</li>
+          <li>Epsom salt bath relaxes muscles and adds magnesium</li>
+          <li>Deep breathing lowers cortisol for better recovery</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- NUTRITION -->
+<section id="nutrition" class="nutrition-bg">
+  <div class="section-inner">
+    <p class="section-label">Fuel Your Growth</p>
+    <h2 class="section-title">What to Eat & Why</h2>
+    <p class="section-sub">Every meal supports your height potential. Here's exactly what foods to focus on and the nutrients they provide.</p>
+    <div class="nutrition-grid">
+      <div class="food-category fade-in">
+        <div class="food-cat-header">
+          <div class="food-icon" style="background:#fde8e8">🥩</div>
+          <div><div class="food-cat-title">Protein Foods</div><div class="food-cat-sub">Builds bone & muscle — 1.4g per kg/day</div></div>
+        </div>
+        <ul class="food-list">
+          <li class="food-item"><span class="food-item-name">🥚 Eggs (2–3 daily)</span><span class="food-item-benefit">HGH precursors</span></li>
+          <li class="food-item"><span class="food-item-name">🐔 Chicken Breast (150g)</span><span class="food-item-benefit">Complete protein</span></li>
+          <li class="food-item"><span class="food-item-name">🐟 Salmon (150g)</span><span class="food-item-benefit">Omega-3 + Vit D</span></li>
+          <li class="food-item"><span class="food-item-name">🫘 Lentils (1 cup)</span><span class="food-item-benefit">Plant protein + zinc</span></li>
+          <li class="food-item"><span class="food-item-name">🥛 Greek Yogurt (200g)</span><span class="food-item-benefit">Casein + calcium</span></li>
+        </ul>
+      </div>
+      <div class="food-category fade-in">
+        <div class="food-cat-header">
+          <div class="food-icon" style="background:#e8f4fd">🦴</div>
+          <div><div class="food-cat-title">Bone-Building Foods</div><div class="food-cat-sub">Calcium & Vitamin D — for skeletal growth</div></div>
+        </div>
+        <ul class="food-list">
+          <li class="food-item"><span class="food-item-name">🥛 Whole Milk (2 glasses)</span><span class="food-item-benefit">600mg calcium</span></li>
+          <li class="food-item"><span class="food-item-name">🧀 Hard Cheese (30g)</span><span class="food-item-benefit">Calcium + K2</span></li>
+          <li class="food-item"><span class="food-item-name">🥦 Broccoli (1 cup)</span><span class="food-item-benefit">Calcium + Vit C</span></li>
+          <li class="food-item"><span class="food-item-name">🐟 Sardines (75g)</span><span class="food-item-benefit">Calcium + Vit D</span></li>
+          <li class="food-item"><span class="food-item-name">☀️ Sunlight (20 min)</span><span class="food-item-benefit">Natural Vitamin D3</span></li>
+        </ul>
+      </div>
+      <div class="food-category fade-in">
+        <div class="food-cat-header">
+          <div class="food-icon" style="background:#fef3e2">⚡</div>
+          <div><div class="food-cat-title">Growth Minerals</div><div class="food-cat-sub">Zinc & Magnesium — HGH & deep sleep</div></div>
+        </div>
+        <ul class="food-list">
+          <li class="food-item"><span class="food-item-name">🌰 Pumpkin Seeds (30g)</span><span class="food-item-benefit">Zinc rich</span></li>
+          <li class="food-item"><span class="food-item-name">🥑 Avocado (½)</span><span class="food-item-benefit">Magnesium + fat</span></li>
+          <li class="food-item"><span class="food-item-name">🍫 Dark Chocolate (20g)</span><span class="food-item-benefit">Magnesium</span></li>
+          <li class="food-item"><span class="food-item-name">🥜 Cashews (30g)</span><span class="food-item-benefit">Zinc + magnesium</span></li>
+          <li class="food-item"><span class="food-item-name">🥬 Spinach (1 cup)</span><span class="food-item-benefit">Magnesium + iron</span></li>
+        </ul>
+      </div>
+      <div class="food-category fade-in">
+        <div class="food-cat-header">
+          <div class="food-icon" style="background:var(--green-pale)">🌾</div>
+          <div><div class="food-cat-title">Smart Energy Carbs</div><div class="food-cat-sub">Fuel workouts without suppressing HGH</div></div>
+        </div>
+        <ul class="food-list">
+          <li class="food-item"><span class="food-item-name">🌾 Oats (1 cup cooked)</span><span class="food-item-benefit">Slow energy</span></li>
+          <li class="food-item"><span class="food-item-name">🍠 Sweet Potato (med)</span><span class="food-item-benefit">Vitamins A + C</span></li>
+          <li class="food-item"><span class="food-item-name">🍚 Brown Rice (¾ cup)</span><span class="food-item-benefit">Phosphorus</span></li>
+          <li class="food-item"><span class="food-item-name">🍌 Banana (1 med)</span><span class="food-item-benefit">Potassium + Mg</span></li>
+          <li class="food-item"><span class="food-item-name">🫐 Mixed Berries (½ cup)</span><span class="food-item-benefit">Antioxidants</span></li>
+        </ul>
+      </div>
+      <div class="nutrient-bar-section fade-in">
+        <div class="nutrient-bar-title">Daily Nutrient Targets</div>
+        <div class="nutrient-bar-sub">How much of each key nutrient to hit every day</div>
+        <div class="nutrient-bars">
+          <div class="nutrient-row"><div class="nutrient-label">Protein</div><div class="bar-track"><div class="bar-fill" data-w="88"></div></div><div class="bar-pct">1.4g/kg</div></div>
+          <div class="nutrient-row"><div class="nutrient-label">Calcium</div><div class="bar-track"><div class="bar-fill" data-w="75"></div></div><div class="bar-pct">1200mg</div></div>
+          <div class="nutrient-row"><div class="nutrient-label">Vitamin D</div><div class="bar-track"><div class="bar-fill orange" data-w="60"></div></div><div class="bar-pct">1000 IU</div></div>
+          <div class="nutrient-row"><div class="nutrient-label">Zinc</div><div class="bar-track"><div class="bar-fill blue" data-w="70"></div></div><div class="bar-pct">11mg</div></div>
+          <div class="nutrient-row"><div class="nutrient-label">Magnesium</div><div class="bar-track"><div class="bar-fill" data-w="65"></div></div><div class="bar-pct">400mg</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAILY PLAN -->
+<section id="daily-plan" class="plan-bg">
+  <div class="section-inner">
+    <p class="section-label">Your Weekly Schedule</p>
+    <h2 class="section-title">Daily Exercise + Meal Plan</h2>
+    <p class="section-sub">Tap a day to see that day's workout and meals with exact timing.</p>
+    <div class="day-tabs" id="day-tabs"></div>
+    <div class="plan-layout" id="plan-content"></div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" class="timeline-bg">
+  <div class="section-inner">
+    <p class="section-label">What to Expect</p>
+    <h2 class="section-title">Your Progress Timeline</h2>
+    <p class="section-sub">Honest milestones so you know what's coming and stay on track.</p>
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot">🌱</div>
+        <div class="timeline-content">
+          <div class="timeline-time">Days 1–7 · Week 1</div>
+          <div class="timeline-title">Foundation Building</div>
+          <div class="timeline-desc">Your body adapts to the new routine. Expect mild muscle soreness — a normal sign of progress. Focus on correct form over intensity. Begin noticing improved energy and better sleep.</div>
+        </div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot">💪</div>
+        <div class="timeline-content">
+          <div class="timeline-time">Days 8–21 · Weeks 2–3</div>
+          <div class="timeline-title">Posture & Flexibility Gains</div>
+          <div class="timeline-desc">Spinal stretches begin showing results. Many notice they stand 0.5–1 inch taller from postural correction and disc decompression. Flexibility measurably increases and energy is more consistent.</div>
+        </div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot">📈</div>
+        <div class="timeline-content">
+          <div class="timeline-time">Days 22–42 · Weeks 4–6</div>
+          <div class="timeline-title">Visible Physical Changes</div>
+          <div class="timeline-desc">Muscle tone visibly improves. Core strength elevates posture automatically. Others will start to notice. HGH is consistently elevated from the combination of training, nutrition, and sleep.</div>
+        </div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot">🏆</div>
+        <div class="timeline-content">
+          <div class="timeline-time">Day 60+ · Month 3+</div>
+          <div class="timeline-title">Measurable Transformation</div>
+          <div class="timeline-desc">Significant gains in strength, flexibility, and body composition. Maximum postural height recovered. Habits are deeply set — this has become your lifestyle, not just a program.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">FitRise</div>
+      <p>Your complete daily guide to physical growth, fitness, and lasting health. Evidence-based. Free forever.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Sections</h4>
+      <ul>
+        <li onclick="goTo('exercises')">Exercise Library</li>
+        <li onclick="goTo('tips')">Health Tips</li>
+        <li onclick="goTo('nutrition')">Nutrition Guide</li>
+        <li onclick="goTo('daily-plan')">Daily Plan</li>
+        <li onclick="goTo('timeline')">Progress Timeline</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Key Focus Areas</h4>
+      <ul>
+        <li>Spinal Decompression</li>
+        <li>HGH Optimisation</li>
+        <li>Posture Correction</li>
+        <li>Bone Density</li>
+        <li>Sleep & Recovery</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">⚕️ Consult a healthcare professional before starting any new exercise or nutrition program. This guide is for educational purposes only.</div>
+</footer>
+
+<script>
+// ── SCROLL ──
+function goTo(id){
+  const el=document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── HAMBURGER ──
+function toggleMenu(){
+  const hb=document.getElementById('hamburger');
+  const mm=document.getElementById('mobile-menu');
+  hb.classList.toggle('open');
+  mm.classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+document.addEventListener('click',e=>{
+  const nav=document.querySelector('nav');
+  const mm=document.getElementById('mobile-menu');
+  if(!nav.contains(e.target)&&!mm.contains(e.target)) closeMenu();
+});
+
+// ── EXERCISES ──
+const exercises=[
+  {id:1,cat:'stretch',  name:'Dead Hang',              desc:'Grip a bar with arms fully extended and let your spine decompress under gravity. Relax shoulders completely and breathe deeply for each hold.',        vid:'WaNOtSEUt9E',title:'Dead Hang — Spinal Decompression',  dur:'3 sets × 30 sec',     freq:'Daily',       badge:'Stretching',bc:'badge-stretch'},
+  {id:2,cat:'stretch',  name:'Cobra Stretch',           desc:'Lie face down, place palms under shoulders and press up gently. Open your chest while keeping hips flat on the mat. Elongates the spine.',          vid:'JDcdhTuycOI',title:'Cobra Stretch — Spine Extension',  dur:'3 reps × 30 sec',     freq:'Daily',       badge:'Stretching',bc:'badge-stretch'},
+  {id:3,cat:'stretch',  name:'Cat-Cow Stretch',         desc:'On all fours alternate between arching (Cat) and dipping (Cow) the spine in sync with your breath. Mobilises every spinal segment effectively.',    vid:'kqnua4rHVVA',title:'Cat-Cow — Spinal Mobility',         dur:'3 sets × 12 reps',    freq:'Daily',       badge:'Stretching',bc:'badge-stretch'},
+  {id:4,cat:'strength', name:'Pull-Ups',                desc:'Hang at full arm extension then pull your chin above the bar. Lower slowly and completely. Builds back width, corrects posture, and decompresses.', vid:'eGo4IYlbE5g',title:'Pull-Ups — Back & Posture',         dur:'3–4 sets × max reps', freq:'4× per week', badge:'Strength',  bc:'badge-strength'},
+  {id:5,cat:'strength', name:'Bodyweight Squats',       desc:'Feet shoulder-width apart, sit hips back to parallel, drive through heels to stand tall. Powerful HGH stimulator and full lower-body builder.',    vid:'aclHkVaku9U',title:'Squats — Full Lower Body',          dur:'3 sets × 15 reps',    freq:'3× per week', badge:'Strength',  bc:'badge-strength'},
+  {id:6,cat:'strength', name:'Romanian Deadlift',       desc:'Hinge at hips with neutral spine, lower weights along legs, drive hips forward to stand. Strengthens the entire posterior chain and spinal support.',vid:'JCXUYuzwNrM',title:'Deadlift — Posterior Chain',        dur:'3 sets × 10 reps',    freq:'2× per week', badge:'Strength',  bc:'badge-strength'},
+  {id:7,cat:'cardio',   name:'Sprint Intervals (HIIT)', desc:'20-sec max sprints with 90-sec walking recovery. 8 rounds. The single most potent natural HGH trigger available — elevates HGH by up to 700%.',    vid:'cbKkB3POqaY',title:'HIIT Sprints — HGH Spike',          dur:'20 min total',        freq:'3× per week', badge:'Cardio',    bc:'badge-cardio'},
+  {id:8,cat:'cardio',   name:'Jump Rope',               desc:'Rhythmic impact stimulates bone remodelling in the legs. Begin with 60-second sets with 30-second rest. Builds calf strength and coordination.',     vid:'FJmRQ5iTXKE',title:'Jump Rope — Bone Stimulation',      dur:'10–15 min',           freq:'4× per week', badge:'Cardio',    bc:'badge-cardio'},
+  {id:9,cat:'yoga',     name:'Sun Salutation',          desc:'12-posture flow coordinated with breath. Mobilises every spinal segment, opens the hips and hamstrings, builds full-body awareness. Do 5–10 rounds.',vid:'gFkC5HLpfFY',title:'Sun Salutation — Full Body Flow',   dur:'5–10 rounds (15 min)',freq:'Daily',       badge:'Yoga',      bc:'badge-yoga'},
+  {id:10,cat:'yoga',    name:'Downward Dog',            desc:'Push hips high to form a V-shape. Press heels toward the floor and elongate your spine upward. A gentle inversion that decompresses and stretches.',  vid:'j97SSGsnCAQ',title:'Downward Dog — Spine Inversion',   dur:'3 holds × 45 sec',    freq:'Daily',       badge:'Yoga',      bc:'badge-yoga'},
+];
+
+function renderExercises(cat){
+  const list=cat==='all'?exercises:exercises.filter(e=>e.cat===cat);
+  document.getElementById('exercise-grid').innerHTML=list.map(e=>`
+    <div class="ex-card">
+      <a class="ex-video-link" href="https://www.youtube.com/watch?v=${e.vid}" target="_blank" rel="noopener" title="Watch: ${e.title}">
+        <img src="https://img.youtube.com/vi/${e.vid}/hqdefault.jpg" alt="${e.name}" loading="lazy">
+        <div class="video-overlay">
+          <div class="play-btn">▶</div>
+          <div class="overlay-title">${e.title}</div>
+          <div class="watch-label">Watch on YouTube</div>
+        </div>
+      </a>
+      <div class="ex-card-body">
+        <span class="ex-badge ${e.bc}">${e.badge}</span>
+        <div class="ex-name">${e.name}</div>
+        <div class="ex-desc">${e.desc}</div>
+        <div class="ex-meta">
+          <div class="meta-chip">⏱ <span>${e.dur}</span></div>
+          <div class="meta-chip">🔁 <span>${e.freq}</span></div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function switchTab(cat,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderExercises(cat);
+  initFadeIns();
+}
+
+// ── DAILY PLAN ──
+const days=[
+  {label:'Mon',ex:['Dead Hang (3×30s)','Pull-Ups (3×max)','Cobra Stretch (3×30s)','Sun Salutation (5 rounds)'],         meals:['Breakfast: 3 eggs + oats + milk','Snack: Greek yogurt + almonds','Lunch: Chicken + quinoa + broccoli','Snack: Boiled eggs + pumpkin seeds','Dinner: Salmon + sweet potato + spinach']},
+  {label:'Tue',ex:['Sprint Intervals (8 rounds)','Jump Rope (10 min)','Cat-Cow (3×12)','Downward Dog (3×45s)'],          meals:['Breakfast: Oats + banana + protein shake','Snack: Cottage cheese + mango','Lunch: Beef + brown rice + bell peppers','Snack: Avocado toast + milk','Dinner: Lentil soup + chicken']},
+  {label:'Wed',ex:['Squats (3×15)','Romanian Deadlift (3×10)','Dead Hang (3×30s)','Forward Fold (4×20s)'],               meals:['Breakfast: Scrambled eggs + whole grain toast','Snack: Mixed berries + nuts','Lunch: Tuna salad + sweet potato','Snack: Dark chocolate + cashews','Dinner: Turkey stir-fry + veggies']},
+  {label:'Thu',ex:['Sun Salutation (7 rounds)','Cobra Stretch (4×30s)','Cat-Cow (3×15)','Downward Dog (4×45s)'],        meals:['Breakfast: Greek yogurt + granola + berries','Snack: Banana + almond butter','Lunch: Grilled fish + brown rice + kale','Snack: Egg + apple + pumpkin seeds','Dinner: Salmon + asparagus + quinoa']},
+  {label:'Fri',ex:['Pull-Ups (4×max)','Sprint Intervals (8 rounds)','Dead Hang (4×30s)','Bridge (3×15)'],                meals:['Breakfast: 3 eggs + oats + OJ','Snack: Cottage cheese + peach','Lunch: Chicken wrap + avocado','Snack: Hard cheese + whole grain crackers','Dinner: Shrimp + sweet potato + spinach']},
+  {label:'Sat',ex:['Sun Salutation (10 rounds)','Jump Rope (15 min)','Squats (3×15)','Forward Fold (5×20s)'],            meals:['Breakfast: Omelette + avocado + milk','Snack: Banana + spinach + yogurt smoothie','Lunch: Lentils + rice + salad','Snack: Sardines on toast','Dinner: Grilled chicken + roasted veg']},
+  {label:'Sun',ex:['Active Recovery: Light walk 20 min','Gentle Cobra + Cat-Cow','Full body stretch 20 min','Meditation / Breathing 10 min'],meals:['Breakfast: Pancakes + eggs + fruit','Snack: Greek yogurt + honey','Lunch: Any balanced meal','Snack: Nuts + dark chocolate','Dinner: Vegetable soup + whole grain bread']},
+];
+let activeDay=0;
+
+function renderDayTabs(){
+  document.getElementById('day-tabs').innerHTML=days.map((d,i)=>
+    `<div class="day-tab${i===activeDay?' active':''}" onclick="switchDay(${i},this)">${d.label}</div>`
+  ).join('');
+}
+
+function renderDayPlan(){
+  const d=days[activeDay];
+  const times=['7:00 AM','10:00 AM','1:00 PM','4:00 PM','7:00 PM'];
+  document.getElementById('plan-content').innerHTML=`
+    <div class="plan-card">
+      <div class="plan-card-title"><span>🏋️</span> Exercises — ${d.label}</div>
+      ${d.ex.map(x=>`<div class="plan-row"><div class="plan-row-dot"></div><div class="plan-row-content"><div class="plan-row-name">${x}</div></div></div>`).join('')}
+    </div>
+    <div class="plan-card">
+      <div class="plan-card-title"><span>🥗</span> Meals — ${d.label}</div>
+      ${d.meals.map((m,i)=>{const[l,...r]=m.split(': ');return`<div class="plan-row"><div class="plan-row-dot"></div><div class="plan-row-content"><div class="plan-row-name">${l}</div><div class="plan-row-detail">${r.join(': ')}</div></div><div class="plan-row-time">${times[i]}</div></div>`;}).join('')}
+    </div>`;
+}
+
+function switchDay(i,el){
+  activeDay=i;
+  document.querySelectorAll('.day-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderDayPlan();
+}
+
+// ── FADE-IN + BAR ANIMATION ──
+function initFadeIns(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        e.target.querySelectorAll('.bar-fill').forEach(b=>{b.style.width=(b.dataset.w||0)+'%'});
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:.1});
+  document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded',()=>{
+  renderExercises('all');
+  renderDayTabs();
+  renderDayPlan();
+  initFadeIns();
+});
+</script>
+</body>
+</html>
